@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | DoJo The Jewellery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html"><span class="logo-text">DoJo <span class="accent">The Jewellery</span></span></a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">O nas</a></li>
+                <li><a href="products.html">Sklep</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html" class="active">Kontakt</a></li>
+            </ul>
+            <div class="nav-icons"><div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="blob blob-1"></div>
+        <h1 class="fade-in">Porozmawiajmy</h1>
+        <p class="breadcrumb fade-in delay-1">Home > Kontakt</p>
+    </header>
+
+    <section class="section">
+        <div class="container contact-wrapper">
+            
+            <div class="contact-form fade-in-left">
+                <h3 class="section-title">Napisz do nas</h3>
+                <p class="section-subtitle">Chętnie odpowiemy na Twoje pytania</p>
+                
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <input type="text" id="name" required>
+                        <label for="name">Twoje Imię</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Adres E-mail</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" rows="4" required></textarea>
+                        <label for="message">Treść Wiadomości</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Wyślij Wiadomość</button>
+                </form>
+            </div>
+
+            <div class="contact-info fade-in-right">
+                <div class="info-box">
+                    <h3>Biuro Obsługi Klienta</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color:var(--color-pink-main)"></i> ul. Diamentowa 5, Warszawa</p>
+                    <p><i class="fa-solid fa-envelope" style="color:var(--color-pink-main)"></i> sklep@dojo-jewellery.pl</p>
+                    <p><i class="fa-solid fa-phone" style="color:var(--color-pink-main)"></i> +48 123 456 789</p>
+                    <p class="small text-muted">Pn-Pt: 9:00 - 17:00</p>
+                </div>
+
+                <div class="faq-section" style="margin-top: 40px;">
+                    <h3>Najczęstsze Pytania (FAQ)</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">Jaki jest czas dostawy? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Standardowy czas wysyłki to 24-48 godzin od zaksięgowania wpłaty. Kurier zwykle dostarcza paczkę kolejnego dnia roboczego.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Czy biżuteria jest srebrna? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Tak, nasza biżuteria wykonana jest ze srebra próby 925, często pozłacanego 24-karatowym złotem.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">Jak dbać o produkty? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Unikaj kontaktu z wodą i perfumami. Przechowuj biżuterię w dołączonym do zamówienia pudełeczku DoJo.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+             <div class="footer-col"><h3>DoJo The Jewellery</h3></div>
+             <div class="footer-col"><h4>Menu</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Sklep</a></li></ul></div>
+             <div class="footer-col"><h4>Kontakt</h4><p>sklep@dojo-jewellery.pl</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 DoJo The Jewellery.</p></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
