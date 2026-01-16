@@ -7,6 +7,109 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- STYLE MODALA (DODAJ DO STYLE.CSS LUB ZOSTAW TUTAJ) --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: var(--color-bg-cream);
+            width: 90%;
+            max-width: 900px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            transform: scale(0.8);
+            transition: 0.4s ease;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal.active .modal-container {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-dark);
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--color-red-deep);
+            transform: rotate(90deg);
+        }
+
+        .modal-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            max-height: 500px;
+        }
+
+        .modal-right {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--color-red-deep);
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-red-ruby);
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            margin-bottom: 30px;
+            color: var(--color-text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .modal-container {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            .modal-right {
+                padding: 30px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -20,7 +123,13 @@
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="contact.html">Kontakt</a></li>
             </ul>
-            <div class="nav-icons"><div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div></div>
+            <div class="nav-icons">
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -43,9 +152,9 @@
 
             <div class="products-grid">
                 
-                <div class="product-card shop-item fade-in-up" data-category="naszyjniki">
+                <div class="product-card shop-item fade-in-up" data-category="naszyjniki" data-description="Ponadczasowy naszyjnik z wyselekcjonowaną perłą hodowlaną na delikatnym, złotym łańcuszku. Symbol czystości i elegancji.">
                     <div class="card-image">
-                        <img src="https://luna-stories.pl/hpeciai/e93f7bc165fdc3378524af731fa59f23/pol_pm_Zloty-naszyjnik-z-perla-Pearl-Chain-N-1-252_3.webp" alt="Golden Muse" onerror="this.src='https://images.unsplash.com/photo-1599643478518-17488fbbcd75?q=80&w=1887&auto=format&fit=crop'">
+                        <img src="https://luna-stories.pl/hpeciai/e93f7bc165fdc3378524af731fa59f23/pol_pm_Zloty-naszyjnik-z-perla-Pearl-Chain-N-1-252_3.webp" alt="Golden Muse">
                     </div>
                     <div class="card-info">
                         <h3>Golden Muse</h3>
@@ -54,9 +163,9 @@
                     </div>
                 </div>
 
-                <div class="product-card shop-item fade-in-up delay-1" data-category="kolczyki">
+                <div class="product-card shop-item fade-in-up delay-1" data-category="kolczyki" data-description="Klasyczne koła w nowoczesnym wydaniu. Pozłacane 24-karatowym złotem, lekkie i komfortowe w noszeniu przez cały dzień.">
                     <div class="card-image">
-                        <img src="images/kolczyki.jpg" alt="Aurora Drops" onerror="this.src='https://images.unsplash.com/photo-1635767798638-3e252a018614?q=80&w=2070&auto=format&fit=crop'">
+                        <img src="https://cdn.yes.pl/media/catalog/product/cache/2/image/1200x/9dde473a8099eccf0e0173b285f2ac4e/j/s/YES-Kolczyki-srebrne-pozlacane-kola-Simple-JS49636-BZ000-000000-000-7_2.jpg" alt="Aurora Drops">
                     </div>
                     <div class="card-info">
                         <h3>Aurora Drops</h3>
@@ -65,9 +174,9 @@
                     </div>
                 </div>
 
-                <div class="product-card shop-item fade-in-up delay-2" data-category="pierscionki">
+                <div class="product-card shop-item fade-in-up delay-2" data-category="pierscionki" data-description="Blask, który przyciąga spojrzenia. Ręcznie osadzane cyrkonie o szlifie brylantowym imitują najpiękniejsze diamenty.">
                     <div class="card-image">
-                        <img src="images/pierscionki.jpg" alt="Vow of Light" onerror="this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=2070&auto=format&fit=crop'">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=2070&auto=format&fit=crop" alt="Vow of Light">
                     </div>
                     <div class="card-info">
                         <h3>Vow of Light</h3>
@@ -76,9 +185,9 @@
                     </div>
                 </div>
 
-                <div class="product-card shop-item fade-in-up" data-category="bransoletki">
+                <div class="product-card shop-item fade-in-up" data-category="bransoletki" data-description="Subtelny splot łańcuszka, który pięknie układa się na nadgarstku. Wykonana ze srebra próby 925.">
                     <div class="card-image">
-                        <img src="images/bransoletki.jpg" alt="Elysian Chain" onerror="this.src='https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2070&auto=format&fit=crop'">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2070&auto=format&fit=crop" alt="Elysian Chain">
                     </div>
                     <div class="card-info">
                         <h3>Elysian Chain</h3>
@@ -102,6 +211,21 @@
         </div>
     </section>
 
+    <div id="product-modal" class="modal">
+        <div class="modal-container">
+            <span class="close-modal"><i class="fas fa-times"></i></span>
+            <div class="modal-left">
+                <img src="" alt="Produkt">
+            </div>
+            <div class="modal-right">
+                <h2 class="modal-title">Nazwa Produktu</h2>
+                <div class="modal-price">00.00 PLN</div>
+                <p class="modal-description">Opis produktu pojawi się tutaj...</p>
+                <button class="btn btn-primary">Dodaj do koszyka</button>
+            </div>
+        </div>
+    </div>
+
     <footer class="footer">
         <div class="container footer-content">
              <div class="footer-col"><h3>DoJo The Jewellery</h3></div>
@@ -110,8 +234,7 @@
         </div>
         <div class="footer-bottom"><p>&copy; 2025 DoJo The Jewellery.</p></div>
     </footer>
-
+    <script src="scripts2.js"></script>
     <script src="script.js"></script>
 </body>
-
 </html>
